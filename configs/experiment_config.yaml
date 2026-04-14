@@ -1,0 +1,50 @@
+# DOMA Experiment Configuration
+# All parameters that affect results must be recorded here.
+# Include this file in supplementary materials with your paper.
+
+random_seed: 42
+
+data_collection:
+  frontier_model: "claude-sonnet-4-6-20260507"
+  osworld_sample_size: 50
+  tac_sample_size: 50
+  max_steps_per_task: 100
+  temperature: 0.0
+
+classifier:
+  model: "microsoft/deberta-v3-base"
+  learning_rate: 2e-5
+  epochs: 10
+  batch_size: 16
+  train_split: 0.8
+  num_classes: 5
+
+# Model pool — 5 tiers from free local (Ollama) to frontier cloud
+# T1/T2 use self-hosted Ollama ($0 cost) for lightweight/simple sub-tasks.
+# T3–T5 use cloud APIs for complex reasoning and frontier tasks.
+model_pool:
+  T1: "rule-based"                        # deterministic scripts, no LLM call
+  T2: "ollama/llama3.2:3b"               # self-hosted, ~0 cost, simple reads & parses
+  T2_alt: "ollama/qwen2.5:7b"            # heavier local fallback for T2
+  T3: "gpt-4o-mini"                       # OpenAI cloud, form filling & extraction
+  T3_alt: "ollama/llama3.1:8b"           # local fallback for T3 if offline
+  T4: "gpt-4o"                            # OpenAI cloud, summarisation & debugging
+  T4_alt: "claude-sonnet-4-6-20260507"   # Anthropic cloud T4 alternative
+  T5: "claude-opus-4-6-20260507"         # Anthropic frontier ceiling
+
+# Ollama local inference server
+ollama:
+  base_url: "http://localhost:11434"      # override with OLLAMA_BASE_URL in .env
+  # Recommended models to pull:
+  #   ollama pull llama3.2:3b   (T2 — fast, ~2 GB)
+  #   ollama pull qwen2.5:7b    (T2 alt — better reasoning, ~5 GB)
+  #   ollama pull llama3.1:8b   (T3 fallback — ~5 GB)
+  timeout_seconds: 60
+
+quality_verifier:
+  judge_model: "gpt-4o-mini"
+  max_escalation_depth: 2
+
+evaluation:
+  benchmarks: ["osworld", "theagentcompany", "workarena"]
+  workarena_sample_size: 200

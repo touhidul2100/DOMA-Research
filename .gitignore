@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+logs/
+data/raw-traces/
+benchmarks/
+*.egg-info/
+.vscode/
+.idea/
+node_modules/
+venv/
+*.log

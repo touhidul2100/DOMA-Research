@@ -1,0 +1,41 @@
+# OpenHands Configuration for DOMA Research
+# Used during Phase 2 data collection.
+#
+# Switch between profiles by setting OPENHANDS_PROFILE in your .env:
+#   OPENHANDS_PROFILE=frontier   → claude-sonnet-4-6 (default, Phase 2 data collection)
+#   OPENHANDS_PROFILE=mid        → gpt-4o-mini (balanced cost/quality)
+#   OPENHANDS_PROFILE=local      → Ollama llama3.2:3b (free, lightweight tasks)
+
+# ── Frontier profile (default) ───────────────────────────────────────────────
+[llm]
+model = "claude-sonnet-4-6-20260507"
+api_key_env = "ANTHROPIC_API_KEY"
+max_tokens = 4096
+temperature = 0.0
+
+# ── Mid-tier profile (uncomment to use) ──────────────────────────────────────
+# [llm]
+# model = "gpt-4o-mini"
+# api_key_env = "OPENAI_API_KEY"
+# max_tokens = 4096
+# temperature = 0.0
+
+# ── Local Ollama profile (uncomment to use) ───────────────────────────────────
+# Ollama exposes an OpenAI-compatible endpoint — OpenHands can use it directly.
+# [llm]
+# model = "ollama/llama3.2:3b"
+# base_url = "http://localhost:11434"   # set OLLAMA_BASE_URL in .env to override
+# api_key = "ollama"                    # placeholder, Ollama doesn't need a real key
+# max_tokens = 4096
+# temperature = 0.0
+
+# ── Alt local model (heavier, better reasoning) ───────────────────────────────
+# [llm]
+# model = "ollama/qwen2.5:7b"
+# base_url = "http://localhost:11434"
+# api_key = "ollama"
+# max_tokens = 4096
+# temperature = 0.0
+
+[agent]
+type = "CodeActAgent"  # Switch to BrowsingAgent for web tasks
